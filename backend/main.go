@@ -19,6 +19,8 @@ func main() {
 	r := gin.Default()
 	r.Use(middlewares.ErrorHandler())
 
+	r.Use(middlewares.CorsHandler())
+
 	r.GET("check-health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, res.CommonResponse[any]{
 			StatusCode: http.StatusOK,
