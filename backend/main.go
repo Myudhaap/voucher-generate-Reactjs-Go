@@ -4,6 +4,7 @@ import (
 	"backend/config"
 	"backend/data/dtos/res"
 	middlewares "backend/middleware"
+	"backend/routes"
 	"net/http"
 	"os"
 
@@ -24,6 +25,11 @@ func main() {
 			Message:    "Status Ok",
 		})
 	})
+
+	api := r.Group("/api")
+	{
+		routes.VoucherRoute(api, config.Db)
+	}
 
 	port := os.Getenv("PORT")
 	r.Run(port)

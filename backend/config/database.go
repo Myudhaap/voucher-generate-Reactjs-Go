@@ -8,11 +8,11 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-var db *sql.DB
+var Db *sql.DB
 
 func ConnectDB() {
 	var err error
-	db, err = sql.Open("sqlite3", "./vouchers.db")
+	Db, err = sql.Open("sqlite3", "./vouchers.db")
 	if err != nil {
 		log.Fatal("Failed to open database:", err)
 	}
@@ -32,7 +32,7 @@ func ConnectDB() {
 		);
 	`
 
-	_, err = db.Exec(ddlSql)
+	_, err = Db.Exec(ddlSql)
 	if err != nil {
 		log.Fatal("Failed to create table:", err)
 	}

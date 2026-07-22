@@ -22,3 +22,7 @@ func NotFound(msg string) *AppError {
 func Unauthorized(msg string) *AppError {
 	return &AppError{StatusCode: http.StatusUnauthorized, Message: msg}
 }
+
+func Custom(statusCode int, msg string) *AppError {
+	return &AppError{StatusCode: statusCode, Message: msg}
+}
